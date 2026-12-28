@@ -1,0 +1,32 @@
+name: Build Slovko for iOS
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['native/ios/**', '.github/workflows/ios.yml', 'downloads/Slovko-iOS-Xcode.zip']
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: macos-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile the distributed Xcode project
+        run: |
+          unzip -q downloads/Slovko-iOS-Xcode.zip -d "$RUNNER_TEMP/Slovko"
+          cd "$RUNNER_TEMP/Slovko"
+          xcodebuild -project Slovko.xcodeproj -target Slovko -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$RUNNER_TEMP/Release" build
+          test -s "$RUNNER_TEMP/Release/Slovko.app/assets/audio.js"
+          test -s "$RUNNER_TEMP/Release/Slovko.app/Slovko"
+          cd "$RUNNER_TEMP/Release"
+          mkdir Payload
+          cp -R Slovko.app Payload/
+          ditto -c -k --keepParent Payload Slovko-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Slovko-iOS-unsigned
+          path: ${{ runner.temp }}/Release/Slovko-unsigned.ipa
+          retention-days: 7
