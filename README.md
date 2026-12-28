@@ -17,3 +17,5 @@
 Общие материалы находятся в корне. Для подготовки встроенных ресурсов используйте node native/prepare.cjs ПУТЬ_К_ПАПКЕ_ASSETS. Для iOS укажите native/ios/assets. Установочные архивы уже содержат все ресурсы. Android использует SDK 35 и Java 8, Windows использует .NET Framework и Microsoft.Web.WebView2 1.0.3537.50. Ключ подписи хранится вне репозитория.
 
 [Предыдущая веб-версия](https://1stutm.github.io/slovko/) · [Источники и лицензии](LICENSES.txt)
+
+[Сборка iOS 3.0 без подписи](https://raw.githubusercontent.com/1stUTM/slovko/main/downloads/Slovko-unsigned.ipa) собрана в Xcode с отключённой подписью. Для установки на устройство нужна действующая подпись Apple.
